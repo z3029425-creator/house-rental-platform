@@ -1,0 +1,348 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   FONT FACE DECLARATIONS
+   ============================================================ */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces[SOFT,WONK,ital,opsz,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   DESIGN TOKENS — HOUSE RENTAL PLATFORM
+   Palette: Deep Navy + Amber Gold accent
+   ============================================================ */
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Core semantic tokens */
+    --background: 0.98 0.005 250;
+    --foreground: 0.2 0.03 252;
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.03 252;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.03 252;
+
+    /* Primary: deep blue */
+    --primary: 0.48 0.18 252;
+    --primary-foreground: 0.98 0.005 252;
+
+    /* Secondary: warm amber/gold */
+    --secondary: 0.75 0.17 82;
+    --secondary-foreground: 0.15 0.03 50;
+
+    /* Muted grays */
+    --muted: 0.94 0.01 250;
+    --muted-foreground: 0.5 0.04 252;
+
+    /* Accent */
+    --accent: 0.93 0.03 250;
+    --accent-foreground: 0.3 0.06 252;
+
+    /* Destructive */
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    /* Border / Input */
+    --border: 0.88 0.02 252;
+    --input: 0.91 0.02 252;
+    --ring: 0.48 0.18 252;
+
+    /* Charts */
+    --chart-1: 0.48 0.18 252;
+    --chart-2: 0.75 0.17 82;
+    --chart-3: 0.65 0.2 145;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.72 0.14 305;
+
+    /* Sidebar */
+    --sidebar: 0.14 0.04 252;
+    --sidebar-foreground: 0.9 0.02 252;
+    --sidebar-primary: 0.75 0.17 82;
+    --sidebar-primary-foreground: 0.15 0.03 50;
+    --sidebar-accent: 0.22 0.06 252;
+    --sidebar-accent-foreground: 0.9 0.02 252;
+    --sidebar-border: 0.25 0.05 252;
+    --sidebar-ring: 0.75 0.17 82;
+
+    /* Custom brand tokens */
+    --brand-blue: 0.48 0.18 252;
+    --brand-navy: 0.14 0.04 252;
+    --brand-amber: 0.75 0.17 82;
+    --brand-amber-light: 0.88 0.15 82;
+    --hero-overlay: 0.12 0.05 252;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .font-body {
+    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+  }
+
+  .font-editorial {
+    font-family: "Fraunces", Georgia, serif;
+  }
+}
+
+/* ============================================================
+   HERO & BACKGROUNDS
+   ============================================================ */
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.06 252) 0%,
+      oklch(0.18 0.08 262) 40%,
+      oklch(0.22 0.07 245) 100%
+    );
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.12 0.05 252 / 0.7) 0%,
+      oklch(0.1 0.05 252 / 0.85) 100%
+    );
+  }
+
+  /* Property card */
+  .property-card {
+    @apply rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: 0 2px 12px oklch(0.48 0.18 252 / 0.08);
+  }
+
+  .property-card:hover {
+    box-shadow: 0 12px 40px oklch(0.48 0.18 252 / 0.18);
+    transform: translateY(-4px);
+  }
+
+  .property-card .card-image {
+    @apply overflow-hidden;
+  }
+
+  .property-card .card-image img {
+    @apply transition-transform duration-500;
+  }
+
+  .property-card:hover .card-image img {
+    transform: scale(1.07);
+  }
+
+  /* Stat bar */
+  .stat-bar {
+    background: linear-gradient(90deg, oklch(0.48 0.18 252) 0%, oklch(0.42 0.2 262) 100%);
+  }
+
+  /* Section backgrounds */
+  .section-alt {
+    background: oklch(0.97 0.008 252);
+  }
+
+  /* Navbar scrolled glass */
+  .navbar-glass {
+    background: oklch(0.14 0.04 252 / 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Admin sidebar */
+  .admin-sidebar {
+    background: oklch(0.14 0.04 252);
+  }
+
+  /* Toast */
+  .toast-success {
+    background: oklch(0.65 0.2 145);
+    color: white;
+  }
+
+  .toast-error {
+    background: oklch(0.55 0.22 25);
+    color: white;
+  }
+
+  /* Badge styles */
+  .badge-rent {
+    background: oklch(0.88 0.15 145 / 0.2);
+    color: oklch(0.4 0.18 145);
+    border: 1px solid oklch(0.65 0.2 145 / 0.3);
+  }
+
+  .badge-sale {
+    background: oklch(0.88 0.15 82 / 0.2);
+    color: oklch(0.45 0.15 50);
+    border: 1px solid oklch(0.75 0.17 82 / 0.3);
+  }
+
+  .badge-featured {
+    background: oklch(0.75 0.17 82);
+    color: oklch(0.15 0.03 50);
+  }
+
+  /* Form focus */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px oklch(0.48 0.18 252 / 0.3);
+  }
+
+  /* Amenity icon */
+  .amenity-chip {
+    @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium;
+    background: oklch(0.94 0.02 252);
+    color: oklch(0.35 0.08 252);
+    border: 1px solid oklch(0.88 0.02 252);
+  }
+
+  /* Skeleton pulse */
+  .skeleton {
+    @apply animate-pulse rounded-lg;
+    background: oklch(0.92 0.01 252);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: oklch(0.94 0.01 252);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.7 0.08 252);
+    border-radius: 3px;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.3s ease-out forwards;
+  overflow: hidden;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.92 0.01 252) 0%,
+    oklch(0.96 0.005 252) 50%,
+    oklch(0.92 0.01 252) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+
+/* Scroll reveal (JS-triggered) */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image gallery transitions */
+.gallery-slide-enter {
+  opacity: 0;
+}
+.gallery-slide-enter-active {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
